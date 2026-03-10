@@ -1,0 +1,36 @@
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F0F4FF;
+  --card:#FFFFFF;
+  --card2:#F1F5F9;
+  --border:#E2E8F0;
+  --green:#059669;
+  --green2:#047857;
+  --blue:#1A56DB;
+  --purple:#7C3AED;
+  --red:#DC2626;
+  --yellow:#D97706;
+  --text:#0D1B4B;
+  --muted:#64748B;
+  --accent:#1A56DB;
+}
+html,body,#root{height:100%;font-family:'DM Sans',sans-serif;background:var(--bg);-webkit-font-smoothing:antialiased;color:var(--text)}
+/* Responsive: mobile full-bleed; iPad & desktop = same centered card */
+.app-root{box-sizing:border-box}
+@media (min-width:768px){
+  body{background:#E2E8F0}
+  #root{display:flex;justify-content:center;align-items:flex-start;padding:24px 0 48px}
+  .app-root{min-height:calc(100vh - 72px);height:auto}
+}
+::-webkit-scrollbar{display:none}
+*{-ms-overflow-style:none;scrollbar-width:none}
+input,button,textarea,select{font-family:inherit;-webkit-tap-highlight-color:transparent;color:var(--text)}
+button{cursor:pointer;transition:opacity .15s,transform .1s}
+button:active{opacity:.75;transform:scale(.96)}
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes glow{0%,100%{box-shadow:0 2px 12px rgba(26,86,219,.12)}50%{box-shadow:0 4px 24px rgba(26,86,219,.18)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.anim{animation:fadeUp .3s ease both}
+.modal-enter{animation:slideUp .32s cubic-bezier(.32,1.2,.64,1) both}
